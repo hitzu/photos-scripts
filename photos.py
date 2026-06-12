@@ -68,6 +68,17 @@ TOOLS = [
         ],
     },
     {
+        "name": "Comprimir PNG (transparencia)",
+        "desc": "Redimensiona y optimiza PNGs manteniendo transparencia (1.png, 2.png, ...)",
+        "script": "comprimir_png.py",
+        "prompts": [
+            {"arg": "input_folder", "text": "Carpeta con los PNG", "media": True},
+            {"arg": "--output", "text": "Carpeta de salida", "media_output": True},
+            {"arg": "--compress-level", "text": "Compresion PNG 0-9 (mas alto = mas pequeno)", "default": "6"},
+            {"arg": "--max-side", "text": "Tamaño maximo del lado mas largo (px)", "default": "1600"},
+        ],
+    },
+    {
         "name": "Aplanar fotos de subcarpetas",
         "desc": "Recoge fotos de subdirectorios y las numera en una sola carpeta (1.jpg, 2.jpg, ...)",
         "script": "flatten_photos.py",
@@ -209,7 +220,7 @@ def main() -> None:
     show_menu()
 
     try:
-        choice = input("  Elige una opcion (0-6): ").strip()
+        choice = input(f"  Elige una opcion (0-{len(TOOLS)}): ").strip()
     except (KeyboardInterrupt, EOFError):
         print("\n")
         return
