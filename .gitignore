@@ -1,1 +1,3 @@
 media
+.venv-stories/
+__pycache__/
